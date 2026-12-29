@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com; frame-src https://mister-bn-games.firebaseapp.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Mister BN's Games</title>
+<meta name="claude:search" content="Portail de jeux gratuits sur navigateur, Mister BN's Games. On cherche un jeu, on garde ses favoris avec un cœur, on filtre par catégorie et on le lance. Chaque carte montre l'image, le nom, la catégorie, une courte description et le créateur. Bandeau jaune vif, cartes blanches. Catalogue, vitrine, site de mini-jeux.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Des jeux gratuits à lancer dans le navigateur, sans installation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:light;--jaune:#ffd02e;--encre:#23123a;--rouge:#d92546;--gris:#5d5070}
+body{margin:0;background:#fff;color:var(--encre);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--rouge);outline-offset:2px}
+.b{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--rouge);color:#fff;font-weight:700;text-decoration:none}
+.b:hover{background:#b3163a}.l{display:inline-flex;align-items:center;min-height:44px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--jaune);padding-bottom:28px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.d{background:var(--encre)}.d:hover{background:#43265f}@media(max-width:560px){nav{flex-wrap:wrap}}@media(max-width:480px){nav .b{padding:0 12px;font-size:15px}}nav b{font-size:22px;font-weight:800;line-height:1.1}
+.nd{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px 14px}.lc{font:inherit;font-weight:500;min-height:44px;padding:0;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer}
+#une{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);background:var(--encre);color:#fff;border-radius:18px;overflow:hidden}
+#une img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+#une div{padding:clamp(18px,3vw,36px);align-self:center}
+#une h1{font-size:clamp(28px,4vw,46px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
+#une p{margin:0 0 16px}
+@media(max-width:720px){#une{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header><div class="w">
+<nav><b>Mister BN's Games</b><div class="nd"><a id="gestion" class="b" href="gestion.html" hidden>Gestion</a><button id="compte" class="lc" type="button" hidden>Se connecter</button><a class="b d" href="https://discord.gg/V9TYeA4MC">Discord</a></div></nav>
+<section id="une" aria-label="Jeu à la une"></section>
+</div></header>
+<style>
+#onglets{display:flex;gap:8px;padding-top:22px}#onglets button{font:inherit;font-weight:800;font-size:clamp(16px,2.4vw,24px);line-height:1.15;min-height:52px;padding:6px 16px;border:2px solid var(--encre);border-radius:12px;background:#fff;color:var(--encre);cursor:pointer}#onglets button[aria-pressed=true]{background:var(--jaune)}#onglets span{font-weight:500}
+.v{aspect-ratio:16/9;border-radius:14px;display:grid;place-items:center;padding:16px 52px;text-align:center;font-weight:800;font-size:26px;line-height:1.1;color:#fff}
+.outils{padding-block:16px 6px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+#q{flex:1 1 230px;max-width:340px;min-height:44px;font:inherit;padding:0 14px;border:2px solid var(--encre);border-radius:10px;background:#fff;color:inherit}
+#cats{display:flex;flex-wrap:wrap;gap:8px}
+#cats button{font:inherit;font-weight:500;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:#f1ecf6;color:var(--encre);cursor:pointer}
+#cats button[aria-pressed=true]{background:var(--encre);color:#fff}
+#n{color:var(--gris);margin:8px 0 14px}
+.sel{display:flex;flex-wrap:wrap;gap:10px 18px;padding:6px 0}.sel label{display:flex;align-items:center;gap:8px;color:var(--gris)}.sel select{font:inherit;min-height:44px;padding:0 10px;border:2px solid var(--encre);border-radius:10px;background:#fff;color:var(--encre)}
+.titre{font-size:28px;line-height:1.1;font-weight:800;margin:0 0 6px}#reco{background:var(--jaune);padding-block:32px 1px}#reco .vide{max-width:60ch;margin:0 0 14px}#reco .b{margin-bottom:32px}#reco .m{color:var(--encre)}
+.grille{list-style:none;margin:0;padding:0 0 48px;display:grid;gap:28px 22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.grille li{display:flex;flex-direction:column;position:relative}
+.grille img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;background:var(--encre);transition:transform .15s}
+.grille li:hover img{transform:translateY(-4px)}
+.grille h2{font-size:20px;line-height:1.2;margin:12px 0 2px}
+.grille h2 a{text-decoration:none}.grille h2 a::after{content:"";position:absolute;inset:0}
+.m{color:var(--gris);font-size:15px;margin:0 0 6px}.m a{white-space:nowrap}.m a,.p a:not(.b){position:relative;z-index:1}
+.grille p.t{margin:0 0 12px}
+.c{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--rouge);cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px #0005}.c svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}.c[aria-pressed=true] svg{fill:currentColor}
+.a{display:none;position:relative;z-index:1;font:inherit;min-height:44px;padding:0;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer}.avis-ok .a{display:block}
+.p{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+footer{background:var(--encre);color:#fff;padding-block:32px}footer p{margin:0 0 10px;max-width:68ch}
+</style>
+<main class="w">
+<div id="onglets" role="group" aria-label="Rubriques"><button type="button" data-o="jeux">Mes jeux <span></span></button><button type="button" data-o="recommandations">Mes recommandations <span></span></button></div>
+<div class="outils"><input id="q" type="search" placeholder="Chercher un jeu" aria-label="Chercher un jeu"><div id="cats" role="group" aria-label="Catégories"></div></div>
+<div class="sel"><label>Univers <select id="univers"><option value="">Tous</option><option value="o">Créations originales</option><option value="p">Jeux de fan Pokémon</option></select></label>
+<label>Trier par <select id="tri"><option value="">Ma sélection</option><option value="az">Nom, de A à Z</option></select></label></div>
+<p id="n" aria-live="polite"></p>
+<ul id="grille" class="grille"></ul>
+</main>
+<section id="reco" hidden><div class="w">
+<h2 class="titre">Tu as créé un jeu ?</h2>
+<p class="vide">Propose-le sur le Discord. S'il me plaît, il sera ici, avec ton nom et un lien vers ta page.</p>
+<a class="b d" href="https://discord.gg/V9TYeA4MC">Proposer un jeu</a>
+</div></section>
+<section id="question" class="w" hidden>
+<style>#question{padding-block:36px}#question form,#question .bulle{max-width:640px}#question label{display:block;font-weight:500;margin-bottom:6px}#question textarea{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--encre);border-radius:10px;background:#fff;color:inherit}#question .b{border:0;font:inherit;font-weight:700;cursor:pointer;margin-top:8px}.bulle{background:#f1ecf6;border-radius:14px;padding:14px 16px;margin:0 0 14px;overflow-wrap:anywhere}.bulle p{margin:4px 0}</style>
+<h2 class="titre">Une question au développeur ?</h2>
+<p>Un bug, une idée, une question sur un jeu : écris-moi ici ou sur le <a href="https://discord.gg/V9TYeA4MC">Discord</a>. Ton message n'est visible que par moi.</p>
+<div id="q-suivi" class="bulle" hidden></div>
+<button id="q-connexion" class="b" type="button">Se connecter pour écrire</button>
+<form id="q-form" hidden><label for="q-texte">Ta question</label><textarea id="q-texte" rows="4" maxlength="500"></textarea><button class="b">Envoyer</button></form>
+<p id="q-info" role="status"></p>
+</section>
+<footer><div class="w">
+<p>Les jeux Pokémon sont des jeux de fan gratuits, non affiliés à Nintendo, Creatures ou GAME FREAK, à qui appartiennent Pokémon et ses personnages.</p>
+</div></footer>
+<style>
+#avis{border:0;border-radius:16px;padding:20px;width:min(560px,calc(100vw - 24px));max-height:88vh;overflow:auto;color:var(--encre);background:#fff}#avis::backdrop{background:#23123acc}
+#avis h2{margin:0;font-size:26px;line-height:1.1}.ta{display:flex;justify-content:space-between;gap:12px;align-items:start}
+#avis button:not(.b){font:inherit;min-height:44px;border:0;border-radius:10px;padding:0 12px;background:#f1ecf6;color:inherit;cursor:pointer}#avis button.b{border:0;font:inherit;font-weight:700;cursor:pointer}#avis button:disabled{opacity:.6}
+#avis button.lien{background:none;padding:0;text-decoration:underline}#avis #a-notes button{background:none;font-size:34px;line-height:1;padding:0;width:44px;color:#8b7f99}#avis #a-notes button.on{color:#b86e00}
+#a-form label{display:block;font-weight:500;margin-top:10px}#a-form input,#a-form textarea{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--encre);border-radius:10px;background:#fff;color:inherit}#a-form input:disabled{background:#f1ecf6}
+.petit{font-size:14px;color:var(--gris)}#a-liste{list-style:none;margin:16px 0 0;padding:0}#a-liste li{border-top:1px solid #d9d0e3;padding:12px 0}#a-liste p{margin:4px 0;overflow-wrap:anywhere}#a-liste span{color:var(--gris)}.ra{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-top:10px}
+</style>
+<dialog id="avis" aria-labelledby="a-titre">
+<div class="ta"><h2 id="a-titre"></h2><button id="a-fermer" type="button">Fermer</button></div>
+<p id="a-demo" class="petit" hidden>Aperçu avec des exemples. Rien n'est enregistré.</p>
+<div id="a-anonyme"><p>Connecte-toi pour mettre des étoiles et laisser un avis.</p><button id="a-connexion" class="b" type="button">Se connecter avec Google</button></div>
+<form id="a-form" hidden>
+<div id="a-notes" role="group" aria-label="Ta note"><button type="button" data-n="1" aria-label="1 étoile sur 5">★</button><button type="button" data-n="2" aria-label="2 étoiles sur 5">★</button><button type="button" data-n="3" aria-label="3 étoiles sur 5">★</button><button type="button" data-n="4" aria-label="4 étoiles sur 5">★</button><button type="button" data-n="5" aria-label="5 étoiles sur 5">★</button></div>
+<label for="a-pseudo">Pseudo affiché (définitif, évite ton vrai nom)</label><input id="a-pseudo" maxlength="20" autocomplete="off">
+<label for="a-texte">Ton avis</label><textarea id="a-texte" rows="3" maxlength="200"></textarea>
+<div class="ra"><button id="a-envoyer" class="b">Envoyer</button><span id="a-compte" class="petit"></span></div>
+<p id="a-etat" class="petit"></p>
+</form>
+<p id="a-info" role="status"></p>
+<ul id="a-liste"></ul>
+<details class="petit"><summary>Tes données</summary><p>Le site garde ton pseudo, tes notes, tes avis et un identifiant de compte. Google Firebase gère la connexion et connaît ton adresse e-mail, qui n'est jamais affichée. Ces données servent à afficher et à modérer les avis. Moins de 15 ans : demande d'abord l'accord d'un parent. Le site compte aussi, sans identifier personne, les parties lancées et les favoris. Tes questions au développeur sont gardées jusqu'à leur suppression. Pour toute demande, utilise la section « Une question au développeur ? » ou le Discord.</p><button id="a-effacer" type="button">Supprimer mes notes, avis et questions</button> <button id="a-quitter" type="button">Se déconnecter</button></details>
+</dialog>
+<script src="jeux.js"></script>
+<script src="vitrine.js"></script>
+<script type="module" src="avis.js"></script>
+</body>
+</html>

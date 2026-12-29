@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com; frame-src https://mister-bn-games.firebaseapp.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Gestion des jeux</title>
+<meta name="claude:search" content="Espace de gestion de Mister BN's Games, avec statistiques par jeu et modération des avis. On accepte, refuse ou masque les avis, on bloque ou débloque des comptes et on règle le nombre d'avis à valider. Bandeau jaune, listes blanches.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff;color:#23123a;font:16px/1.5 Rubik,system-ui,sans-serif;color-scheme:light}
+header{background:#ffd02e;padding:20px 0}.w{max-width:860px;margin:auto;padding-inline:16px}h1{font-size:32px;line-height:1.1;margin:0}h2{font-size:22px;margin:32px 0 8px}
+button,input{font:inherit;min-height:44px;border-radius:10px;padding:0 14px}button{border:0;background:#f1ecf6;color:#23123a;font-weight:500;cursor:pointer}button.o{background:#23123a;color:#fff}button.x{background:#d92546;color:#fff}
+input{border:2px solid #23123a;width:90px;background:#fff;color:inherit}:focus-visible{outline:3px solid #d92546;outline-offset:2px}
+ul{list-style:none;margin:0;padding:0}li{padding:14px 0;border-top:1px solid #d9d0e3}li p{margin:4px 0 10px;overflow-wrap:anywhere}.g{color:#5d5070}.r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:right;padding:10px 6px;border-top:1px solid #d9d0e3;vertical-align:top}th{font-weight:500;color:#5d5070}th:first-child,td:first-child{text-align:left;padding-left:0}td i{display:block;height:8px;border-radius:4px;background:#d92546;margin-top:6px}select{font:inherit;min-height:44px;padding:0 10px;border:2px solid #23123a;border-radius:10px;background:#fff;color:inherit}nav{margin:8px 0 20px}nav button[aria-pressed=true]{background:#23123a;color:#fff}textarea{width:100%;font:inherit;padding:10px 12px;border:2px solid #23123a;border-radius:10px;background:#fff;color:inherit;margin-bottom:8px}[hidden]{display:none!important}code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Gestion des jeux</h1><a href="./" style="color:inherit">Retour à la vitrine</a></div></header>
+<main class="w">
+<p id="demo" hidden>Aperçu avec des exemples. Rien n'est enregistré.</p>
+<p id="info" role="status"></p>
+<button id="entrer" class="o" type="button" hidden>Se connecter avec Google</button>
+<button id="changer" type="button" hidden>Changer de compte</button>
+<div id="tout" hidden>
+<nav class="r"><button type="button" id="o-avis" aria-pressed="true">Avis à valider</button><button type="button" id="o-questions" aria-pressed="false">Questions</button><button type="button" id="o-stats" aria-pressed="false">Statistiques</button></nav>
+<section id="stats" hidden>
+<div class="r"><label for="periode">Période</label><select id="periode"><option value="1">Aujourd'hui</option><option value="7" selected>7 derniers jours</option><option value="30">30 derniers jours</option><option value="90">90 derniers jours</option></select>
+<label for="ordre">Classer par</label><select id="ordre"><option value="joueurs">Joueurs</option><option value="favoris">Favoris</option><option value="m">Note</option></select><button type="button" id="copier">Copier le résumé</button></div>
+<table><thead><tr><th>Jeu</th><th>Joueurs</th><th>Favoris</th><th>Note</th></tr></thead><tbody id="lignes"></tbody></table>
+<p class="g">Un joueur est compté une fois par jeu et par jour, quand il lance le jeu depuis la vitrine. Quelqu'un qui revient trois jours compte donc trois fois. Les favoris et les notes sont des totaux, pas liés à la période.</p>
+</section>
+<section id="questions" hidden><ul id="l-questions"></ul></section>
+<section id="moderer">
+<form id="reglage" class="r"><label for="seuil">Avis à valider par nouveau compte</label><input id="seuil" type="number" min="0" max="1000" required><button class="o">Enregistrer</button></form>
+<p class="g">0 : tout s'affiche directement. 1000 : tu valides presque tout.</p>
+<h2>À traiter</h2><ul id="attente"></ul>
+<h2>Avis affichés</h2><ul id="visibles"></ul>
+<h2>Comptes bloqués</h2><ul id="bloques"></ul>
+</section>
+</div>
+</main>
+<script src="jeux.js"></script>
+<script type="module" src="gestion.js"></script>
+</body>
+</html>

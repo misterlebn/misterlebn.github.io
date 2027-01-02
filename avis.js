@@ -78,9 +78,10 @@ $("a-effacer").onclick = async () => {
   JEUX.forEach(j => charger(j.id)); montrer(); suivre();
 };
 // Statistiques anonymes : une partie comptée par jeu, par navigateur et par jour.
+// Mes jeux se comptent eux-mêmes (compteur.js) ; ici, seulement les recommandations.
 const idDe = lien => JEUX.find(j => j.jouer === lien)?.id;
 document.addEventListener("click", v => {
-  const a = v.target.closest("a"), id = a && idDe(a.getAttribute("href")); if (!id) return;
+  const a = v.target.closest("a"), id = a && idDe(a.getAttribute("href")); if (!id || !JEUX.find(j => j.id === id).reco) return;
   const cle = "mbn-vitrine-parties", jour = aujourdhui();
   let vu = {}; try { vu = JSON.parse(localStorage.getItem(cle)) || {}; } catch {}
   if (vu.jour !== jour) vu = { jour, ids: [] };

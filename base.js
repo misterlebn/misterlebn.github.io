@@ -70,7 +70,8 @@ async function firebase() {
     compterFavori: (jeu, plus) => F.setDoc(d("jeux", jeu, "compteurs", "favoris"), { n: F.increment(plus ? 1 : -1) }, { merge: true }),
     async stats(jeu, jours) {
       const [s, f] = await Promise.all([F.getDocs(F.query(c("jeux", jeu, "jours"), F.where("jour", ">", aujourdhui() - jours))), lire(d("jeux", jeu, "compteurs", "favoris"))]);
-      return { joueurs: s.docs.reduce((t, x) => t + x.data().joueurs, 0), favoris: f?.n || 0 };
+      const total = k => s.docs.reduce((t, x) => t + (x.data()[k] || 0), 0);
+      return { joueurs: total("joueurs"), vitrine: total("vitrine"), lien: total("lien"), itch: total("itch"), favoris: f?.n || 0 };
     },
     accepter: a => F.runTransaction(db, async t => {
       const r = d("profils", a.uid), p = (await t.get(r)).data();
@@ -118,7 +119,7 @@ function exemples() {
     maQuestion: u => oui(questions[u] ? { ...questions[u] } : null), demander: async (uid, texte) => { questions[uid] = { uid, texte, reponse: "", date: Date.now() }; },
     questions: () => oui(Object.values(questions).map(q => ({ ...q }))), repondre: async (u, r) => { questions[u].reponse = r; }, supprimerQuestion: async u => { delete questions[u]; },
     compterPartie: async () => {}, compterFavori: async () => {},
-    stats: async (j, n) => { const k = JEUX.findIndex(x => x.id === j); return { joueurs: Math.round((k * 37 % 50 + 5) * n / 7), favoris: k * 5 % 17 }; },
+    stats: async (j, n) => { const k = JEUX.findIndex(x => x.id === j); const joueurs = Math.round((k * 37 % 50 + 5) * n / 7), vitrine = Math.round(joueurs * .6), itch = Math.round(joueurs * .1); return { joueurs, vitrine, itch, lien: joueurs - vitrine - itch, favoris: k * 5 % 17 }; },
     async accepter(a) { const r = trouver(a.jeu, a.uid); if (r.statut === "attente") profils[a.uid].valides++; r.statut = "visible"; r.signalements = 0; },
     async refuser(a) { trouver(a.jeu, a.uid).statut = "refuse"; const p = profils[a.uid]; if (++p.refus >= REFUS_MAX) p.bloque = true; },
     async bloquer(u, o) { profils[u].bloque = o; if (!o) profils[u].refus = 0; }

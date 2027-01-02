@@ -19,13 +19,21 @@ $("changer").onclick = () => B.deconnecter();
 $("reglage").onsubmit = async v => { v.preventDefault(); try { await B.changerSeuil(+$("seuil").value); dire("Réglage enregistré."); } catch (e) { dire(message(e)); } };
 let S = [];
 const note = s => s.n ? `${s.m.toFixed(1).replace(".", ",")} (${s.n})` : "aucune";
+// D'où viennent les joueurs. Les recommandations ne se comptent que depuis la vitrine.
+const provenance = s => {
+  if (!s.joueurs) return ""; if (s.reco) return "Depuis la vitrine";
+  const autre = s.joueurs - s.vitrine - s.lien - s.itch;
+  return [`Vitrine ${s.vitrine}`, `Lien direct ${s.lien}`, `itch.io ${s.itch}`, ...(autre > 0 ? [`Non précisé ${autre}`] : [])].join(" · ");
+};
+const bilan = () => { const t = { joueurs: 0, vitrine: 0, lien: 0, itch: 0 }; for (const s of S) if (!s.reco) for (const k in t) t[k] += s[k]; return `Mes jeux : ${t.joueurs} joueur${t.joueurs > 1 ? "s" : ""}${t.joueurs ? ` (${provenance(t)})` : ""}`; };
 function tracer() {
+  $("bilan").textContent = bilan();
   const k = $("ordre").value, max = Math.max(1, ...S.map(s => s[k])); S.sort((a, b) => b[k] - a[k]);
-  $("lignes").replaceChildren(...S.map(s => { const i = el("i"); i.style.width = `${s[k] / max * 100}%`; return el("tr", {}, el("td", { textContent: s.nom }, i), el("td", { textContent: s.joueurs }), el("td", { textContent: s.favoris }), el("td", { textContent: note(s) })); }));
+  $("lignes").replaceChildren(...S.map(s => { const i = el("i"); i.style.width = `${s[k] / max * 100}%`; return el("tr", {}, el("td", { textContent: s.nom }, el("span", { className: "g prov", textContent: provenance(s) }), i), el("td", { textContent: s.joueurs }), el("td", { textContent: s.favoris }), el("td", { textContent: note(s) })); }));
 }
 async function stats() {
   const n = +$("periode").value;
-  try { const l = await Promise.all(JEUX.map(async j => ({ nom: j.nom, ...await B.stats(j.id, n), ...await B.moyenne(j.id) }))); if (n === +$("periode").value) { S = l; tracer(); } } catch (e) { dire(message(e)); }
+  try { const l = await Promise.all(JEUX.map(async j => ({ nom: j.nom, reco: !!j.reco, ...await B.stats(j.id, n), ...await B.moyenne(j.id) }))); if (n === +$("periode").value) { S = l; tracer(); } } catch (e) { dire(message(e)); }
 }
 async function questions() {
   const l = (await B.questions()).sort((a, b) => !!a.reponse - !!b.reponse || b.date - a.date);
@@ -43,7 +51,7 @@ for (const k in VUES) $("o-" + k).onclick = async () => {
 };
 $("periode").onchange = stats; $("ordre").onchange = tracer;
 $("copier").onclick = async () => {
-  const t = [$("periode").selectedOptions[0].text, ...S.map(s => `${s.nom} : ${s.joueurs} joueurs, ${s.favoris} favoris, note ${note(s)}`)].join("\n");
+  const t = [$("periode").selectedOptions[0].text, bilan(), ...S.map(s => `${s.nom} : ${s.joueurs} joueurs${s.joueurs ? ` (${provenance(s)})` : ""}, ${s.favoris} favoris, note ${note(s)}`)].join("\n");
   try { await navigator.clipboard.writeText(t); dire("Résumé copié."); } catch { dire("La copie n'a pas marché."); }
 };
 B.surCompte(async u => {

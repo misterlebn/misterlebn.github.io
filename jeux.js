@@ -3,6 +3,7 @@
 // id : identifiant unique, minuscules et tirets. Ne plus le changer ensuite, les avis y sont rattachés.
 // createur : nom affiché. lienCreateur : sa page. itch : facultatif. pokemon : true pour un jeu de fan.
 // reco : true pour un jeu d'un autre créateur, il va alors dans « Mes recommandations ».
+// encours : true affiche l'étiquette « En développement ». À retirer quand le jeu est fini.
 // Sans image, la carte affiche le nom sur un fond de couleur. bouton : remplace le mot « Jouer ». lien2 : second lien facultatif.
 const JEUX = [
   { id: "musee-des-briques", nom: "Le Musée des Briques", categorie: "Gestion", image: "img/musee-des-briques.jpg",
@@ -52,6 +53,10 @@ const JEUX = [
   { id: "pokeball-clickers", nom: "Pokéball Clickers", categorie: "Gestion", image: "img/pokeball-clickers.jpg", pokemon: true,
     texte: "Cultive des noigrumes, trouve plus de 200 recettes et fais tourner ton usine de Poké Balls.",
     jouer: "https://misterlebn.github.io/pokeball-clickers/", itch: "https://le-bn.itch.io/pokball-clickers",
+    createur: "LE-BN", lienCreateur: "https://le-bn.itch.io" },
+  { id: "orrune", nom: "Orrune", categorie: "Aventure", image: "img/orrune.jpg", encours: true,
+    texte: "Monde ouvert en 3D. Choisis ton élément et apprends à le maîtriser. Version d'essai, sur ordinateur, avec un long premier chargement.",
+    jouer: "https://misterlebn.github.io/orrune/", bouton: "Essayer",
     createur: "LE-BN", lienCreateur: "https://le-bn.itch.io" },
 
   // Mes recommandations : jeux d'autres créateurs, sans leurs images tant qu'ils n'ont pas donné leur accord.
